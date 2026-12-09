@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<launch>
+  <include file="$(find rcmr_pro)/launch/rcmr.launch" />
+
+  <include file="$(find rcmr_pro)/launch/lidar.launch" />
+
+  <node name="laser_tracking" pkg="rcmr_pro" type="laser_tracking.py" output="screen" />
+
+</launch>

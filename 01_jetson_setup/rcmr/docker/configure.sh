@@ -1,0 +1,35 @@
+#!/bin/bash
+
+export RCMR_VERSION=0.4.3
+
+L4T_VERSION_STRING=$(head -n 1 /etc/nv_tegra_release)
+L4T_RELEASE=$(echo $L4T_VERSION_STRING | cut -f 2 -d ' ' | grep -Po '(?<=R)[^;]+')
+L4T_REVISION=$(echo $L4T_VERSION_STRING | cut -f 2 -d ',' | grep -Po '(?<=REVISION: )[^;]+')
+
+
+export L4T_VERSION="$L4T_RELEASE.$L4T_REVISION"
+
+if [[ $L4T_VERSION = "32.4.3" ]]
+then
+	RCMR_BASE_IMAGE=nvcr.io/nvidia/l4t-pytorch:r32.4.3-pth1.6-py3
+elif [[ "$L4T_VERSION" == "32.4.4" ]]
+then
+	RCMR_BASE_IMAGE=nvcr.io/nvidia/l4t-pytorch:r32.4.4-pth1.6-py3
+else
+	echo "RCMR_BASE_IMAGE not found for ${L4T_VERSION}.  Please manually set the RCMR_BASE_IMAGE environment variable. (ie: export RCMR_BASE_IMAGE=...)"
+fi
+
+export RCMR_DOCKER_REMOTE=rcmr
+
+./set_nvidia_runtime.sh
+sudo systemctl enable docker
+
+# check system memory
+SYSTEM_RAM_KILOBYTES=$(awk '/^MemTotal:/{print $2}' /proc/meminfo)
+
+if [ $SYSTEM_RAM_KILOBYTES -lt 3000000 ]
+then
+    export RCMR_JUPYTER_MEMORY=500m
+    export RCMR_JUPYTER_MEMORY_SWAP=3G
+fi
+

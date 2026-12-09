@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<launch>
+    
+  <include file="$(find rcmr_pro)/launch/rcmr.launch" />
+
+  <node name="calibrate_angular"  pkg="rcmr_pro"  type="calibrate_angular.py" output="screen" />
+
+</launch>

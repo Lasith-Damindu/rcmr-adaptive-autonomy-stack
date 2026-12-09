@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<launch>
+
+  <arg name="multi_robot_name" default=""/>
+
+  <param name="robot_description" textfile="$(find rcmr_world)/urdf/rcmr_csi.urdf" />
+
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" type="double" value="50.0" />
+    <param name="tf_prefix" value="$(arg multi_robot_name)"/>
+  </node>
+
+ <include file="$(find drive_bot)/launch/drive.launch" />
+ <include file="$(find rcmr_pro)/launch/slam.launch" />
+
+ <node pkg="rcmr_slam" type="wheel_tf.py" name="wheel_tf" />
+
+</launch>

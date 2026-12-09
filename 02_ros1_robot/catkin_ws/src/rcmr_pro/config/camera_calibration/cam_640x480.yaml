@@ -1,0 +1,20 @@
+image_width: 640
+image_height: 480
+camera_name: csi_cam_0
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [386.070562478649, 0, 310.3412235740839, 0, 512.8304552087283, 278.3330639461182, 0, 0, 1]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [-0.3137512394737259, 0.08690459445167635, 0.002024990557873447, 0.0008841840857438794, 0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [288.1001892089844, 0, 307.4373925486107, 0, 0, 469.7246398925781, 285.8259052891244, 0, 0, 0, 1, 0]

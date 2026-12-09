@@ -1,0 +1,47 @@
+adnode_controller:
+  ros__parameters:
+    # ----- Topics / files -----
+    odom_topic: "/odom"
+    cmd_vel_topic: "/cmd_vel"
+    reference_csv: ""           # set via launch arg or override
+    checkpoint_path: ""         # path to a Phase-2 .pt checkpoint
+
+    # ----- Control loop -----
+    control_dt: 0.1             # 10 Hz
+    lookahead: 15               # waypoints fed to MPPI as the reference horizon
+
+    # ----- AD-NODE model -----
+    history_len: 20             # M (sliding window length for adaptive module h)
+    latent_dim: 8               # z dimension
+    env_dim: 3                  # privileged env dim (e.g. mu_sliding/turning/rolling)
+    n_substeps: 4               # forward-Euler sub-steps per control_dt
+
+    # ----- MPPI -----
+    horizon: 15                 # H (prediction horizon, steps)
+    num_samples: 256            # N
+    lam: 1.0                    # MPPI temperature
+    sigma_v: 0.25
+    sigma_w: 0.5
+    v_max: 1.0
+    v_min: 0.0
+    w_max: 1.5
+    w_min: -1.5
+    w_xy: 5.0
+    w_yaw: 0.5
+    w_v_pen: 0.05
+    w_u_pen: 0.01
+    w_terminal: 10.0
+    v_ref: 0.4
+    eps_explore: 0.0            # set >0 to enable random-action exploration
+
+    # ----- Online dynamics learning -----
+    online_learning: true
+    online_lr: 0.0001
+    online_batch: 64
+    online_period_s: 0.5
+    online_min_buffer: 256
+    replay_capacity: 100000
+
+    # ----- Misc -----
+    device: "cpu"               # set "cuda" if torch sees the Jetson GPU
+    publish_debug: true

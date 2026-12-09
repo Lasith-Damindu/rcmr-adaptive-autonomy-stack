@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it with these metadata."
+title: "RCMR Adaptive Autonomy Stack"
+abstract: >-
+  Edge autonomy for a Resource-Constrained Mobile Robot (RCMR) platform on NVIDIA Jetson Nano:
+  lidar SLAM, navigation, TensorRT object detection, sampling MPC path tracking and
+  Neural-ODE (AD-NODE) learned dynamics with MPPI control and online adaptation.
+authors:
+  - name: "RCMR Platform Contributors"
+type: software
+license: MIT
+repository-code: "https://github.com/<github-user>/rcmr-adaptive-autonomy-stack"
+keywords:
+  - resource-constrained-mobile-robot
+  - edge-ai
+  - neural-ode
+  - mppi
+  - lidar-slam
+  - ros2
